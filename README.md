@@ -31,7 +31,7 @@ Los videos de [`presentacion/videos/`](presentacion/videos/) son las animaciones
 ## El ejemplo
 
 ```bash
-git clone https://github.com/USUARIO/charla-servidores-fce-unc.git
+git clone https://github.com/donjmvargas/charla-servidores-fce-unc.git
 cd charla-servidores-fce-unc/ejemplo-logistica-mandelbrot
 ```
 

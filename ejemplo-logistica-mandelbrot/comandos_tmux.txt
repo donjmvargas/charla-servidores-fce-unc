@@ -1,0 +1,127 @@
+CÓMO LANZAR logistica_mandelbrot.py EN EL SERVIDOR CON TMUX
+==========================================================
+
+tmux mantiene una sesión abierta en el servidor aunque cierres la terminal,
+apagues la notebook o se corte internet. Lo que lanzás adentro sigue corriendo.
+
+En los comandos, reemplazá "usuario" y "servidor" por tu usuario y la dirección
+del servidor de la FCE. Lo que sigue a "#" es un comentario: no hace falta escribirlo.
+
+
+1. CONECTARSE AL SERVIDOR
+-------------------------
+
+    ssh usuario@servidor
+
+
+2. BAJAR EL EJEMPLO (solo la primera vez)
+-----------------------------------------
+
+    git clone https://github.com/donjmvargas/charla-servidores-fce-unc.git
+
+
+
+3. CREAR UNA SESIÓN DE TMUX CON NOMBRE
+--------------------------------------
+
+    tmux new -s logistica
+
+  La pantalla se limpia y aparece una barra verde abajo: ya estás dentro de tmux.
+
+
+4. LANZAR EL PROGRAMA DENTRO DE LA SESIÓN
+-----------------------------------------
+
+    cd charla-servidores-fce-unc/ejemplo-logistica-mandelbrot
+    python3 logistica_mandelbrot.py --calidad alta --nucleos 8
+
+  Opciones:
+    --calidad   baja | media | alta     (por defecto: media)
+    --nucleos   cuántos núcleos usar    (por defecto: 8; el servidor es compartido)
+    --salida    carpeta de resultados   (por defecto: resultados_logistica)
+
+  El programa va mostrando su avance con la hora, por ejemplo:
+    [10:15:02] 3/7  Conjunto de Mandelbrot (6600 × 3200 puntos, hasta 1500 iteraciones)
+
+  Antes de lanzar algo pesado, conviene mirar cuánto se está usando el servidor:
+    htop          # se sale con la tecla q
+
+
+5. SALIR DE LA SESIÓN SIN CORTAR EL CÁLCULO (desengancharse)
+------------------------------------------------------------
+
+  Apretá Ctrl y b al mismo tiempo, soltá, y después apretá la letra d.
+
+    Ctrl+b   y luego   d
+
+  Aparece el mensaje:  [detached (from session logistica)]
+  El programa sigue corriendo en el servidor. Ahora podés cerrar la conexión:
+
+    exit
+
+  y apagar la notebook o cerrar la terminal sin problema.
+
+  IMPORTANTE: NO escribas "exit" ni aprietes Ctrl+c DENTRO de la sesión de tmux
+  mientras el programa corre: eso sí lo termina.
+
+
+6. VOLVER A ENTRAR A LA SESIÓN (desde cualquier lugar)
+------------------------------------------------------
+
+    ssh usuario@servidor
+    tmux ls                      # lista las sesiones abiertas
+    tmux attach -t logistica     # vuelve a la sesión "logistica"
+
+  Vas a ver la pantalla como la dejaste, con el avance del programa.
+  Para salir otra vez sin cortar nada: Ctrl+b y luego d.
+
+
+7. CUANDO TERMINA
+-----------------
+
+  El programa escribe al final:
+    Terminado en ... minutos. Tiempos en resultados_logistica/tiempos.txt
+
+  Los resultados quedan en la carpeta resultados_logistica/:
+    01_series.png, 02_sensibilidad.png     convergencia, oscilación y caos
+    03_bifurcacion_logistica.png           diagrama de bifurcación
+    04_mandelbrot_y_bifurcacion.png        la bifurcación alineada con Mandelbrot
+    05_animacion.mp4                       recorrido de r en cuatro paneles
+    06_vista_3d.png, 07_giro_3d.mp4        la bifurcación como tercer eje
+    08_mandelbrot_elevado.png, 09_giro_elevado.mp4   el conjunto elevado
+    tiempos.txt                            cuánto tardó cada paso
+
+  Si ffmpeg no está instalado, los videos se guardan como .gif.
+
+  Para cerrar la sesión de tmux una vez que terminó el programa, estando dentro de ella:
+
+    exit
+
+
+8. TRAER LOS RESULTADOS A TU COMPUTADORA
+----------------------------------------
+
+  Desde una terminal en TU computadora (no en el servidor):
+
+    scp -r usuario@servidor:~/charla-servidores-fce-unc/ejemplo-logistica-mandelbrot/resultados_logistica .
+
+  O con VS Code (Remote-SSH): clic derecho sobre la carpeta → Download.
+
+
+9. COMPARAR CUÁNTO AYUDAN LOS NÚCLEOS
+-------------------------------------
+
+    python3 logistica_mandelbrot.py --calidad media --nucleos 1 --salida prueba_1
+    python3 logistica_mandelbrot.py --calidad media --nucleos 8 --salida prueba_8
+    cat prueba_1/tiempos.txt prueba_8/tiempos.txt
+
+
+MACHETE DE TMUX
+---------------
+
+    tmux new -s nombre           crear una sesión con nombre
+    Ctrl+b, luego d              desengancharse (lo que corre sigue corriendo)
+    tmux ls                      ver las sesiones abiertas
+    tmux attach -t nombre        volver a una sesión
+    Ctrl+b, luego [              moverse por la salida anterior (q para salir)
+    exit (dentro de tmux)        cerrar la sesión (termina lo que corre en ella)

@@ -8,6 +8,8 @@ El mismo cálculo viene en dos versiones:
 |---|---|
 | `logistica_mandelbrot.ipynb` | Notebook con explicaciones paso a paso. Usa un núcleo y tarda unos 3 minutos. Para JupyterHub o el servidor. |
 | `logistica_mandelbrot.py` | Script con las mismas cuentas, repartidas entre varios núcleos. Para dejar corriendo en el servidor con `tmux`. |
+| `comandos_tmux.txt` | Paso a paso para lanzar el script en tmux, salir sin cortar el cálculo y volver a entrar. |
+| `prompt_logistica_mandelbrot.md` | Un prompt para pedirle a un asistente de IA que reproduzca el notebook y el script. |
 
 No hace falta saber programar para usarlos: el notebook se ejecuta celda por celda y el script se lanza con un solo comando. El notebook está guardado sin resultados, para que pese poco: los gráficos y las animaciones aparecen al ejecutarlo.
 
@@ -49,7 +51,7 @@ El notebook incluye la explicación teórica de cada paso: el cambio de variable
 
 ```bash
 ssh usuario@servidor                     # conectarse
-git clone https://github.com/USUARIO/charla-servidores-fce-unc.git
+git clone https://github.com/donjmvargas/charla-servidores-fce-unc.git
 cd charla-servidores-fce-unc/ejemplo-logistica-mandelbrot
 tmux new -s logistica                    # crear una sesión de tmux
 python3 logistica_mandelbrot.py --calidad alta --nucleos 8
