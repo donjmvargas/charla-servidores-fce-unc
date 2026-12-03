@@ -1,0 +1,15 @@
+# Resultados que genera el script del ejemplo
+resultados_logistica/
+prueba_*/
+
+# Animaciones que genera el notebook al ejecutarse (las del README están en figuras/)
+ejemplo-logistica-mandelbrot/*.gif
+
+# Python y Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Sistema
+.DS_Store
+Thumbs.db
